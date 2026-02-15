@@ -205,10 +205,4 @@ export interface MeshData {
 // Exports
 // ============================================================================
 
-export {
-  DICOMViewerConfig,
-  SurgicalPlanConfig,
-  AnatomicalModelConfig,
-  MedicalSimulationConfig,
-  MedicalPythonBridge,
-};
+// All interfaces are exported inline above

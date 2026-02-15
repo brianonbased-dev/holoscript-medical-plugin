@@ -4,9 +4,41 @@
   "description": "DICOM medical imaging and surgical simulation for HoloScript - VR medical training",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "keywords": ["holoscript", "plugin", "medical", "dicom", "surgical", "vr", "healthcare"],
+  "files": [
+    "dist/",
+    "python/",
+    "examples/",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "test": "jest --passWithNoTests",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": ["holoscript", "plugin", "medical", "dicom", "surgical", "vr", "healthcare", "simulation"],
   "author": "HoloScript Contributors",
   "license": "MIT",
-  "peerDependencies": { "holoscript": "^3.1.0" },
-  "python": { "requirements": ["pydicom>=2.4.0", "numpy>=1.24.0"] }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brianonbased-dev/holoscript-medical-plugin.git"
+  },
+  "homepage": "https://github.com/brianonbased-dev/holoscript-medical-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/brianonbased-dev/holoscript-medical-plugin/issues"
+  },
+  "peerDependencies": {
+    "holoscript": "^3.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "@types/jest": "^29.5.0",
+    "rimraf": "^5.0.0"
+  },
+  "python": {
+    "requirements": ["pydicom>=2.4.0", "numpy>=1.24.0"]
+  }
 }
