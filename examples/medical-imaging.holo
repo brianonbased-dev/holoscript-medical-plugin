@@ -1,0 +1,314 @@
+/**
+ * Medical Imaging & Surgical Planning Example
+ * Demonstrates @holoscript/medical-plugin traits
+ *
+ * Traits:
+ * - @dicom_viewer: CT/MRI/PET DICOM visualization
+ * - @surgical_plan: Pre-operative planning tools
+ * - @anatomical_model: Interactive anatomy models
+ * - @medical_simulation: Procedural training simulations
+ */
+
+scene "Radiology Workstation" {
+  background: "#1a1a2e";
+  lighting: "medical_bright";
+  camera_position: [0, 1.5, 3];
+}
+
+// Example 1: CT Scan Viewer (DICOM)
+object "Brain CT Scan" @dicom_viewer @grabbable {
+  source: "dicom://samples/brain_ct/series_001";
+  mode: "3d_volume";
+
+  // Window/Level for brain tissue
+  windowLevel: {
+    center: 40;
+    width: 80;
+  };
+
+  // Color map for visualization
+  colorMap: "bone";
+
+  // VR interaction
+  interaction: "slice_scroll";
+  annotations: true;
+
+  position: [-1.5, 1.5, -2];
+  geometry: "plane";
+  dimensions: [0.5, 0.5];
+}
+
+// Example 2: MRI Slice Navigation
+object "Knee MRI" @dicom_viewer @interactive {
+  source: "dicom://samples/knee_mri/series_002";
+  mode: "slice";
+
+  slice: {
+    axis: "sagittal";
+    index: 25;
+    total: 50;
+  };
+
+  windowLevel: {
+    center: 600;
+    width: 1200;
+  };
+
+  position: [0, 1.5, -2];
+  geometry: "plane";
+  dimensions: [0.4, 0.4];
+}
+
+// Example 3: PET/CT Fusion (Oncology)
+object "Tumor PET Scan" @dicom_viewer @glowing {
+  source: "dicom://samples/pet_ct/fusion";
+  mode: "vr";  // Volume rendering
+  colorMap: "hot";
+
+  // PET optimal window
+  windowLevel: {
+    center: 2000;
+    width: 4000;
+  };
+
+  annotations: true;
+  position: [1.5, 1.5, -2];
+  geometry: "sphere";
+  radius: 0.3;
+}
+
+// ============================================================================
+// SURGICAL PLANNING
+// ============================================================================
+
+scene "Surgical Planning Suite" {
+  background: "#f5f5f5";
+  lighting: "surgical";
+}
+
+// Example 4: Craniotomy Planning
+object "Skull Base Tumor" @surgical_plan @interactive {
+  anatomy: "dicom://patient_123/ct_brain";
+  procedure: "craniotomy";
+
+  tools: {
+    measure: true;
+    cutting: true;
+
+    // Critical structures to avoid
+    safetyMargin: 5.0;  // 5mm margin
+  };
+
+  // Multi-surgeon collaboration
+  collaborative: true;
+
+  // Export to StealthStation navigation
+  export: {
+    format: "stealthstation";
+    path: "exports/craniotomy_plan_patient123.json";
+  };
+
+  position: [0, 1.5, -2.5];
+}
+
+// Example 5: Hip Arthroplasty (Joint Replacement)
+object "Hip Replacement Plan" @surgical_plan @grabbable {
+  anatomy: "models/pelvis_femur.obj";
+  procedure: "arthroplasty";
+
+  tools: {
+    implant: {
+      model: "stryker_trident_cup_54mm.obj";
+      position: [0.02, 0.15, -0.05];
+      rotation: [15, 20, 5];  // degrees
+    };
+
+    measure: true;
+    cutting: false;
+  };
+
+  position: [0, 1.2, -2];
+}
+
+// Example 6: Tumor Resection Planning
+object "Liver Tumor Resection" @surgical_plan @collaborative_science {
+  anatomy: "dicom://patient_456/ct_abdomen";
+  procedure: "tumor_resection";
+
+  tools: {
+    measure: true;
+    cutting: true;
+
+    // 10mm safety margin around hepatic artery
+    safetyMargin: 10.0;
+  };
+
+  collaborative: true;
+  position: [-1.5, 1.5, -2];
+}
+
+// ============================================================================
+// ANATOMICAL EDUCATION
+// ============================================================================
+
+scene "Anatomy Lab" {
+  background: "#e8f4f8";
+  lighting: "educational";
+}
+
+// Example 7: Interactive Heart Model
+object "Human Heart" @anatomical_model @animated {
+  anatomy: "heart";
+  detail: "high_detail";
+
+  labels: {
+    enabled: true;
+    language: "en";
+    detail: "medical_terms";
+  };
+
+  // Show all layers
+  layers: {
+    vascular: true;
+    muscle: true;
+  };
+
+  // Animated heartbeat
+  animation: {
+    type: "heartbeat";
+    speed: 1.0;  // 60 BPM
+  };
+
+  // Educational mode
+  educational: {
+    quiz: true;
+    highlights: ["left_ventricle", "aorta", "mitral_valve"];
+    voiceNarration: true;
+  };
+
+  position: [0, 1.5, -2];
+  geometry: "model";
+}
+
+// Example 8: Full Skeleton (Orthopedics)
+object "Skeletal System" @anatomical_model @grabbable {
+  anatomy: "skeleton";
+  detail: "standard";
+
+  labels: {
+    enabled: true;
+    detail: "basic";
+  };
+
+  // Layer visibility (can toggle in VR)
+  layers: {
+    bones: true;
+    muscle: false;
+    organs: false;
+  };
+
+  position: [2, 1.5, -3];
+}
+
+// Example 9: Brain Atlas
+object "Brain Anatomy" @anatomical_model @interactive {
+  anatomy: "brain";
+  detail: "scientific";
+
+  labels: {
+    enabled: true;
+    detail: "full_description";
+  };
+
+  layers: {
+    nervous: true;
+    vascular: true;
+  };
+
+  educational: {
+    quiz: true;
+    highlights: ["cerebellum", "hippocampus", "amygdala"];
+  };
+
+  position: [-2, 1.5, -2.5];
+}
+
+// ============================================================================
+// MEDICAL SIMULATION
+// ============================================================================
+
+scene "Simulation Training Center" {
+  background: "#2a4a2a";
+  lighting: "dim";
+}
+
+// Example 10: CPR Training
+object "CPR Mannequin" @medical_simulation @haptic {
+  type: "cpr";
+
+  haptics: {
+    enabled: true;
+    resistance: 0.7;  // Realistic chest compression
+    vibration: true;
+  };
+
+  assessment: {
+    enabled: true;
+    criteria: ["depth", "rate", "hand_position", "recoil"];
+    realtime_feedback: true;
+  };
+
+  vitals: {
+    heartRate: 0;  // Cardiac arrest scenario
+    oxygenSaturation: 65;
+  };
+
+  recording: {
+    enabled: true;
+    path: "recordings/cpr_session_001.json";
+  };
+
+  position: [0, 0.5, -2];
+}
+
+// Example 11: Laparoscopic Surgery Simulation
+object "Laparoscopy Trainer" @medical_simulation @collaborative {
+  type: "laparoscopy";
+
+  haptics: {
+    enabled: true;
+    resistance: 0.5;
+    vibration: true;
+  };
+
+  assessment: {
+    enabled: true;
+    criteria: ["instrument_handling", "tissue_damage", "time", "precision"];
+    realtime_feedback: true;
+  };
+
+  recording: {
+    enabled: true;
+  };
+
+  position: [1, 1.2, -2.5];
+}
+
+// Example 12: IV Insertion Training
+object "IV Training Arm" @medical_simulation @force_sensor {
+  type: "iv_insertion";
+
+  haptics: {
+    enabled: true;
+    resistance: 0.3;  // Realistic vein resistance
+    vibration: false;
+  };
+
+  assessment: {
+    enabled: true;
+    criteria: ["angle", "depth", "vein_selection", "pain_score"];
+    realtime_feedback: true;
+  };
+
+  position: [-1, 1.0, -2];
+}

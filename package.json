@@ -1,0 +1,12 @@
+{
+  "name": "@holoscript/medical-plugin",
+  "version": "1.0.0",
+  "description": "DICOM medical imaging and surgical simulation for HoloScript - VR medical training",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "keywords": ["holoscript", "plugin", "medical", "dicom", "surgical", "vr", "healthcare"],
+  "author": "HoloScript Contributors",
+  "license": "MIT",
+  "peerDependencies": { "holoscript": "^3.1.0" },
+  "python": { "requirements": ["pydicom>=2.4.0", "numpy>=1.24.0"] }
+}
